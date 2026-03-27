@@ -1,0 +1,124 @@
+.app {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 100vh;
+  padding: 40px 20px;
+  gap: 8px;
+}
+
+.title {
+  font-size: 2.8rem;
+  font-weight: 800;
+  color: #ffffff;
+  text-shadow: 0 0 20px rgba(244,162,97,0.6), 0 2px 8px rgba(0,0,0,0.4);
+  letter-spacing: 2px;
+  margin-bottom: 16px;
+  text-align: center;
+}
+
+.keyboard-hint {
+  color: rgba(255,255,255,0.35);
+  font-size: 0.78rem;
+  margin-top: 10px;
+  letter-spacing: 0.3px;
+}
+
+/* ===== 반응형 디자인 ===== */
+
+/* 태블릿 */
+@media (max-width: 768px) {
+  .title {
+    font-size: 2.2rem;
+  }
+
+  .cat-image {
+    width: 200px !important;
+    height: 200px !important;
+  }
+
+  .cat-stage {
+    width: 240px !important;
+    height: 280px !important;
+  }
+
+  .control-btn {
+    padding: 12px 28px !important;
+    font-size: 1rem !important;
+  }
+}
+
+/* 모바일 */
+@media (max-width: 480px) {
+  .app {
+    padding: 28px 16px;
+    gap: 4px;
+  }
+
+  .title {
+    font-size: 1.8rem;
+    margin-bottom: 8px;
+  }
+
+  .cat-image {
+    width: 170px !important;
+    height: 170px !important;
+  }
+
+  .cat-stage {
+    width: 200px !important;
+    height: 240px !important;
+  }
+
+  .note {
+    font-size: 1.2rem !important;
+  }
+
+  .control-btn {
+    padding: 10px 24px !important;
+    font-size: 0.95rem !important;
+  }
+
+  .status-text {
+    font-size: 0.85rem !important;
+  }
+}
+
+/* 작은 모바일 */
+@media (max-width: 360px) {
+  .title {
+    font-size: 1.5rem;
+  }
+
+  .cat-image {
+    width: 140px !important;
+    height: 140px !important;
+  }
+}
+
+/* 가로 모바일 */
+@media (max-height: 500px) and (orientation: landscape) {
+  .app {
+    flex-direction: row;
+    flex-wrap: wrap;
+    gap: 16px;
+    padding: 16px;
+  }
+
+  .title {
+    width: 100%;
+    font-size: 1.6rem;
+    margin-bottom: 0;
+  }
+
+  .cat-image {
+    width: 140px !important;
+    height: 140px !important;
+  }
+
+  .cat-stage {
+    width: 180px !important;
+    height: 200px !important;
+  }
+}

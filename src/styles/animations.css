@@ -1,0 +1,179 @@
+/* ===== 댄싱 스테이지 ===== */
+.dancing-cat-wrapper {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+.cat-stage {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 280px;
+  height: 320px;
+}
+
+.cat-body-container {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.cat-image {
+  width: 260px;
+  height: 260px;
+  object-fit: cover;
+  border-radius: 50%;
+  border: 4px solid rgba(244,162,97,0.7);
+  box-shadow: 0 0 24px rgba(244,162,97,0.35);
+  will-change: transform;
+  user-select: none;
+}
+
+.cat-shadow {
+  width: 120px;
+  height: 20px;
+  background: radial-gradient(ellipse, rgba(0,0,0,0.35) 0%, transparent 70%);
+  border-radius: 50%;
+  margin-top: 8px;
+  order: 1;
+}
+
+.cat-body-container {
+  flex-direction: column-reverse;
+}
+
+/* ===== 춤 애니메이션 ===== */
+@keyframes dance {
+  0%   { transform: translateY(0)    rotate(0deg)   scale(1); }
+  10%  { transform: translateY(-18px) rotate(-8deg)  scale(1.05); }
+  20%  { transform: translateY(-5px)  rotate(5deg)   scale(1); }
+  30%  { transform: translateY(-22px) rotate(10deg)  scale(1.08); }
+  40%  { transform: translateY(-3px)  rotate(-6deg)  scale(0.98); }
+  50%  { transform: translateY(-25px) rotate(0deg)   scale(1.1); }
+  60%  { transform: translateY(-4px)  rotate(7deg)   scale(1.02); }
+  70%  { transform: translateY(-20px) rotate(-10deg) scale(1.06); }
+  80%  { transform: translateY(-6px)  rotate(4deg)   scale(1); }
+  90%  { transform: translateY(-15px) rotate(-5deg)  scale(1.04); }
+  100% { transform: translateY(0)    rotate(0deg)   scale(1); }
+}
+
+@keyframes shadowDance {
+  0%,100% { transform: scaleX(1);   opacity: 0.35; }
+  25%      { transform: scaleX(0.7); opacity: 0.2; }
+  50%      { transform: scaleX(0.55); opacity: 0.15; }
+  75%      { transform: scaleX(0.75); opacity: 0.22; }
+}
+
+@keyframes idle {
+  0%,100% { transform: translateY(0) rotate(0deg) scale(1); }
+  50%     { transform: translateY(-4px) rotate(1deg) scale(1.01); }
+}
+
+/* ===== 음표 애니메이션 ===== */
+@keyframes noteFloat {
+  0%   { opacity: 0; transform: translateY(0)   rotate(0deg)  scale(0.5); }
+  20%  { opacity: 1; }
+  80%  { opacity: 0.8; }
+  100% { opacity: 0; transform: translateY(-80px) rotate(30deg) scale(1.2); }
+}
+
+.music-notes {
+  position: absolute;
+  top: 20px;
+  width: 100%;
+  pointer-events: none;
+}
+
+.note {
+  position: absolute;
+  font-size: 1.6rem;
+  color: #e9c46a;
+  opacity: 0;
+  text-shadow: 0 0 8px rgba(233,196,106,0.6);
+}
+
+.note-1 { left: 10%;  animation-delay: 0s; }
+.note-2 { right: 10%; animation-delay: 0.5s; }
+.note-3 { left: 25%;  animation-delay: 1s; }
+.note-4 { right: 25%; animation-delay: 1.5s; }
+
+/* ===== 상태별 적용 ===== */
+.cat-stage.dancing .cat-image {
+  animation: dance 0.8s ease-in-out infinite;
+}
+
+.cat-stage.dancing .cat-shadow {
+  animation: shadowDance 0.8s ease-in-out infinite;
+}
+
+.cat-stage.dancing .note {
+  animation: noteFloat 2s ease-out infinite;
+}
+
+.cat-stage.idle .cat-image {
+  animation: idle 2.5s ease-in-out infinite;
+}
+
+/* ===== 컨트롤 버튼 ===== */
+.controls {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+  margin-top: 24px;
+}
+
+.control-btn {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 14px 36px;
+  border: none;
+  border-radius: 50px;
+  font-size: 1.1rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: transform 0.15s ease, box-shadow 0.15s ease, background 0.2s ease;
+  outline: none;
+  letter-spacing: 0.5px;
+  will-change: transform;
+}
+
+.control-btn.playing {
+  background: linear-gradient(135deg, #e76f51, #f4a261);
+  color: white;
+  box-shadow: 0 6px 20px rgba(231,111,81,0.45);
+}
+
+.control-btn.paused {
+  background: linear-gradient(135deg, #2a9d8f, #52b788);
+  color: white;
+  box-shadow: 0 6px 20px rgba(42,157,143,0.45);
+}
+
+.control-btn:hover {
+  transform: translateY(-3px) scale(1.04);
+  box-shadow: 0 10px 28px rgba(0,0,0,0.3);
+}
+
+.control-btn:active {
+  transform: translateY(0) scale(0.97);
+}
+
+.control-btn:focus-visible {
+  outline: 3px solid #e9c46a;
+  outline-offset: 3px;
+}
+
+.btn-icon { font-size: 1.2rem; }
+
+.status-text {
+  color: rgba(255,255,255,0.75);
+  font-size: 0.95rem;
+  text-align: center;
+  height: 1.4em;
+}
